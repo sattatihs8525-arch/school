@@ -12,7 +12,7 @@ const CL=['6','7','8','9','10'],MON=['জানু','ফেব্রু','মা
 const S={notices:[],teachers:[],exams:[],user:null,role:null,tab:'res',busy:true};
 const lg=(z,c='')=>`<img class="${c}" width="${z}" height="${z}" src="icons/logo-${z<=64?64:z<=128?128:256}.png" srcset="icons/logo-${z<=64?128:z<=128?256:512}.png 2x" alt="লোগো">`;
 const sh=t=>`<div class="sh"><h2>${t}</h2></div>`;
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),5000)};
 const nt=n=>{const d=n.d?new Date(n.d+'T00:00:00'):null;return `<div class="card n" style="margin-bottom:12px"><div class="dt">${d?bn(d.getDate())+' '+MON[d.getMonth()]+'<br>'+bn(d.getFullYear()):'—'}</div><div><h3 style="font-size:20px">${esc(n.t)}</h3><div class="mu">${esc(n.x)}</div></div></div>`};
 async function load(){try{const[n,t,e]=await Promise.all([getDocs(collection(db,'notices')),getDocs(collection(db,'teachers')),getDoc(doc(db,'settings','exams'))]);
 S.notices=n.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.d||'')>(a.d||'')?1:-1);S.teachers=t.docs.map(d=>({id:d.id,...d.data()}));S.exams=e.exists()?e.data().list||[]:[]}catch(x){console.error(x)}S.busy=false}
@@ -30,7 +30,7 @@ admin:()=>{if(S.busy)return '<div class="w"><section><p class="mu">লোড হ
 if(!S.user)return `<div class="w"><div class="card login">${lg(128)}<h2 style="margin:10px 0">অ্যাডমিন লগইন</h2><p class="mu">অনুমোদিত Google একাউন্ট দিয়ে প্রবেশ করুন।</p><button class="btn g" id="li">Google দিয়ে লগইন</button></div></div>`;
 if(!S.role)return `<div class="w"><div class="card login"><h3>অনুমতি নেই</h3><p class="mu">${esc(S.user.email)} এই সাইটের অ্যাডমিন নয়। অ্যাডমিনকে বলুন আপনার Gmail যোগ করতে।</p><button class="btn r" id="lo">লগআউট</button></div></div>`;
 const M=S.role=='main',T=M?[['res','ফলাফল'],['not','নোটিশ'],['tea','শিক্ষক'],['stu','শিক্ষার্থী'],['exm','পরীক্ষা'],['adm','অ্যাডমিন']]:[['res','ফলাফল']];
-return `<div class="w"><section>${sh('অ্যাডমিন প্যানেল')}<div class="tabs">${T.map(a=>`<button data-t="${a[0]}" class="${a[0]==S.tab?'on':''}">${a[1]}</button>`).join('')}<button id="lo" style="margin-left:auto">লগআউট</button></div><div id="ap"></div></section></div>`}
+return `<div class="w"><section>${sh('অ্যাডমিন প্যানেল')}<p class="mu">${esc(S.user.email)} · ${M?'মেইন অ্যাডমিন':'শিক্ষক'}</p><div class="tabs">${T.map(a=>`<button data-t="${a[0]}" class="${a[0]==S.tab?'on':''}">${a[1]}</button>`).join('')}<button id="lo" style="margin-left:auto">লগআউট</button></div><div id="ap"></div></section></div>`}
 };
 const exOpts=()=>S.exams.map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');
 const clOpts=()=>CL.map(c=>`<option value="${c}">${bn(c)}</option>`).join('');
@@ -69,3 +69,5 @@ onAuthStateChanged(au,async u=>{S.user=u;S.role=null;if(u){try{const d=await get
 let dp;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});$('#inst').onclick=()=>{dp&&dp.prompt();$('#inst').hidden=true};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();load().then(()=>{render();$('#splash').classList.add('x')});setTimeout(()=>$('#splash').classList.add('x'),3500);
+
+addEventListener('unhandledrejection',e=>{const c=(e.reason&&(e.reason.code||e.reason.message))||'';toast(c.includes('permission')?'অনুমতি নেই (Rules/ভূমিকা দেখুন): '+c:'ত্রুটি: '+c)});
