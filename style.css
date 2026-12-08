@@ -41,3 +41,19 @@ footer{background:var(--g2);color:#d9e8df;margin-top:50px;padding:30px 18px calc
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:60}#toast.on{opacity:1}
 @media(max-width:640px){.hero .w{grid-template-columns:1fr}.med{order:-1;width:150px}.hero::before{width:300px;height:300px;border-width:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v3 */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{animation:up .5s both;transition:transform .25s,box-shadow .25s}
+a.card:hover,.dep:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,90,56,.14)}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.tick{background:var(--au);color:#2a1d00;display:flex;align-items:center;overflow:hidden;font-weight:600}
+.tick b{background:var(--r);color:#fff;padding:6px 14px;white-space:nowrap;position:relative;z-index:1}
+.tick div{overflow:hidden;flex:1}.tick span{display:inline-block;white-space:nowrap;padding-left:100%;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.sh h2{letter-spacing:.2px}.sh{background:linear-gradient(90deg,rgba(15,90,56,.07),transparent 60%);padding:6px 12px;border-radius:0 10px 10px 0}
+.seal{flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.fw{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:left;max-width:900px;margin:auto}
+.fw b{font:400 22px 'Tiro Bangla',serif;color:#fff}.fw p{margin:6px 0}.cp{font-size:13px;opacity:.75;border-top:1px solid rgba(255,255,255,.2);padding-top:8px}
+.stampr{display:flex;gap:16px;align-items:center;margin-top:18px;border-top:1px dashed var(--bd);padding-top:14px;flex-wrap:wrap}
+.btn{transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@media print{header,nav,footer,#toast,.noprint,#splash,.tick,#rb,.card:has(#rb){display:none!important}body{background:#fff}.card{box-shadow:none;border:0;animation:none}}
