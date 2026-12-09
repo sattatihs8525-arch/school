@@ -62,3 +62,13 @@ a.card:hover,.dep:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(1
 .badge{display:grid;place-items:center;background:#fff;border-radius:50%;padding:7px;box-shadow:0 0 0 4px var(--au),0 12px 28px rgba(0,0,0,.3)}.badge img{width:100%;height:100%;object-fit:contain;border-radius:50%}
 .fw .cp{width:100%;max-width:520px;margin-top:6px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;opacity:.9}
 .orn{font:400 20px 'Tiro Bangla',serif;color:var(--au);letter-spacing:.8px}
+/* v5 */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gi{margin:0;background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .25s}.gi:hover{transform:translateY(-3px)}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.gi figcaption{padding:8px 12px;font-size:14px;color:var(--mu)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:80;cursor:zoom-out}.lb img{max-width:94vw;max-height:90vh;border-radius:10px}
+details summary{cursor:pointer;line-height:1.8}
+/* v6 */
+.pg{animation:up .4s both}
+#top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;transform:translateY(10px);z-index:40}
+#top.on{opacity:1;pointer-events:auto;transform:none}
