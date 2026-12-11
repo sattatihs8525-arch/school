@@ -72,3 +72,4 @@ details summary{cursor:pointer;line-height:1.8}
 .pg{animation:up .4s both}
 #top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;transform:translateY(10px);z-index:40}
 #top.on{opacity:1;pointer-events:auto;transform:none}
+img.av{object-fit:cover}
